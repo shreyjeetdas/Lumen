@@ -1,0 +1,5 @@
+pymupdf
+chromadb
+groq
+python-dotenv
+sentence-transformers
