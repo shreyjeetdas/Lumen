@@ -15,5 +15,12 @@ collection = chroma.get_collection("lumen") #get_collection → connects to the 
 #asking a query
 query = "How much marks does the end semester carries?"
 
+results = collection.query(
+    query_texts=[query],
+    n_results=3
+)
 
+retrieved = results['documents'][0]
+context = "\n".join(retrieved)
 
+print(context)

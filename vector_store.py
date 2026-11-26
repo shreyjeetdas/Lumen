@@ -1,11 +1,11 @@
 import chromadb
-from pdf_extractor import extract_file, chunk_text
+from pdf_extractor import extract_file, clean_page
 
 def store_in_chromadb(pdf_path):
 
     # Step 1 - extract and chunk
-    text = extract_file(pdf_path)
-    chunks = chunk_text(text)
+    pages = extract_file(pdf_path)
+    chunks = [clean_page(p) for p in pages]
     
     # Step 2 - create ChromaDB collection
     client = chromadb.PersistentClient(path="./chroma_db")
