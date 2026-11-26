@@ -13,7 +13,7 @@ chroma = chromadb.PersistentClient(path="./chroma_db")
 collection = chroma.get_collection("lumen") #get_collection → connects to the existing one with your 56 chunks
 
 #asking a query
-query = "How much marks does the end semester carries?"
+query = "What's the capital France?"
 
 results = collection.query(
     query_texts=[query],
@@ -23,4 +23,22 @@ results = collection.query(
 retrieved = results['documents'][0]
 context = "\n".join(retrieved)
 
-print(context)
+response = client.chat.completions.create(
+    model="openai/gpt-oss-20b",
+    messages=[
+        {
+            "role": "system",
+            "content": (
+                        "You are Lumen, a study assistant. Answer using only the notes provided. "
+                        "If the answer is not in the notes, say 'I couldn't find that in your notes.' "
+                        "Do not use outside knowledge."
+            )
+        },
+        {
+            "role": "user",
+            "content": f"Notes:\n{context}\n\nQuestion: {query}"
+        }
+    ]
+)
+
+print(f"Lumen: {response.choices[0].message.content}")
